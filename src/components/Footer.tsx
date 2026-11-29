@@ -14,7 +14,7 @@ export function Footer({ locale }: FooterProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <Link href={base} className="inline-flex items-center gap-2.5 text-white">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-600 text-sm font-extrabold text-white">
                 TM
@@ -73,7 +73,7 @@ export function Footer({ locale }: FooterProps) {
           </div>
 
           {/* Contacts + Langs */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               {t.footer.contactsTitle}
             </h3>
@@ -91,7 +91,7 @@ export function Footer({ locale }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="break-all transition hover:text-sky-300"
+                  className="transition hover:text-sky-300"
                 >
                   {SITE_CONFIG.email}
                 </a>
