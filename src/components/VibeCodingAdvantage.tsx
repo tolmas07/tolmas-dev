@@ -22,9 +22,41 @@ export function VibeCodingAdvantage({ locale }: VibeProps) {
           <p className="mt-4 text-base text-slate-400 sm:text-lg">{t.subtitle}</p>
         </div>
 
-        {/* Comparison Table */}
-        <div className="glass-card mt-12 overflow-x-auto rounded-3xl p-2 sm:p-4">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+        {/* Mobile Stacked Comparison Cards (no horizontal scroll needed!) */}
+        <div className="mt-10 space-y-4 md:hidden">
+          {t.comparison.map((row) => (
+            <div key={row.metric} className="glass-card rounded-2xl p-4">
+              <div className="text-sm font-extrabold text-white">{row.metric}</div>
+              <div className="mt-3 rounded-xl border border-sky-400/30 bg-sky-500/15 p-3">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                  {t.tableHeaders[3]}
+                </div>
+                <div className="mt-1 flex items-center gap-2 text-sm font-bold text-emerald-300">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{row.tolmas}</span>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-xl bg-white/[0.03] p-2.5">
+                  <div className="text-[10px] font-semibold uppercase text-slate-500">
+                    {t.tableHeaders[1]}
+                  </div>
+                  <div className="mt-1 text-slate-300">{row.agency}</div>
+                </div>
+                <div className="rounded-xl bg-white/[0.03] p-2.5">
+                  <div className="text-[10px] font-semibold uppercase text-slate-500">
+                    {t.tableHeaders[2]}
+                  </div>
+                  <div className="mt-1 text-slate-300">{row.freelance}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop / Tablet Comparison Table */}
+        <div className="glass-card mt-12 hidden overflow-x-auto rounded-3xl p-4 md:block">
+          <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-slate-400">
                 <th className="px-5 py-4 font-semibold">{t.tableHeaders[0]}</th>

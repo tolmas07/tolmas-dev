@@ -12,6 +12,7 @@ import { AboutAndTrust } from "./AboutAndTrust";
 import { SeoAndFaqSection } from "./SeoAndFaqSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
+import { MobileStickyBar } from "./MobileStickyBar";
 
 interface LandingPageProps {
   locale: Locale;
@@ -82,6 +83,7 @@ export function LandingPage({ locale, jsonLdScripts }: LandingPageProps) {
       </main>
 
       <Footer locale={locale} />
+      <MobileStickyBar locale={locale} />
     </>
   );
 }

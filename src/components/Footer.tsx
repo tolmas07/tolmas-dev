@@ -10,7 +10,7 @@ export function Footer({ locale }: FooterProps) {
   const base = getLocalePath(locale);
 
   return (
-    <footer className="mt-auto border-t border-white/10 bg-[#04060b] py-14">
+    <footer className="mt-auto border-t border-white/10 bg-[#04060b] pt-14 pb-24 md:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}

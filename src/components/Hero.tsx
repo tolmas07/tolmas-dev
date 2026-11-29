@@ -40,10 +40,10 @@ export function Hero({ locale }: HeroProps) {
             </p>
 
             {/* Primary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#calculator"
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-sky-500/25 transition hover:scale-[1.02] hover:brightness-110 sm:text-base"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-sky-500/25 transition hover:scale-[1.02] hover:brightness-110 sm:w-auto sm:text-base"
               >
                 <span>{t.ctaPrimary}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -52,7 +52,7 @@ export function Hero({ locale }: HeroProps) {
                 href={SITE_CONFIG.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white transition hover:border-sky-400/40 hover:bg-white/[0.08] sm:text-base"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-6 py-4 text-sm font-semibold text-white transition hover:border-sky-400/40 hover:bg-white/[0.08] sm:w-auto sm:text-base"
               >
                 <Send className="h-4 w-4 text-sky-400" />
                 <span>{t.ctaSecondary}</span>

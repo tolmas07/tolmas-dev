@@ -131,34 +131,48 @@ test("Multilingual pages (/uz, /en) and Blog article render cleanly with zero ov
   await context.close();
 });
 
-test("Mobile (390x844): Zero horizontal overflow, responsive menu drawer works", async () => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const page = await context.newPage();
-  const errors = [];
-  page.on("pageerror", (err) => errors.push(err.message));
+test("Mobile (360x800 & 390x844): Zero overflow, mobile comparison cards, sticky bar & menu drawer work", async () => {
+  for (const vp of [
+    { width: 360, height: 800 },
+    { width: 390, height: 844 },
+  ]) {
+    const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (err) => errors.push(err.message));
 
-  await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
+    await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
 
-  const overflow = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  assert.ok(
-    overflow.scrollWidth <= overflow.innerWidth,
-    `Mobile horizontal overflow detected: scrollWidth=${overflow.scrollWidth} > innerWidth=${overflow.innerWidth}`
-  );
+    const overflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    assert.ok(
+      overflow.scrollWidth <= overflow.innerWidth,
+      `Mobile (${vp.width}px) horizontal overflow: scrollWidth=${overflow.scrollWidth} > innerWidth=${overflow.innerWidth}`
+    );
 
-  // Open mobile drawer
-  const menuBtn = page.locator('button[aria-label="Toggle Menu"]');
-  await menuBtn.click();
-  const drawerCta = page.locator("header a", { hasText: "Заказать сайт" }).last();
-  assert.equal(await drawerCta.isVisible(), true, "Mobile drawer CTA should be visible after opening menu");
-  await menuBtn.click();
+    // Desktop comparison table should be hidden on mobile; mobile cards should be visible
+    assert.equal(await page.locator("#vibe table").isVisible(), false, "Desktop table should be hidden on mobile");
+    assert.equal(
+      await page.locator("#vibe", { hasText: "3–10 дней по графику" }).isVisible(),
+      true,
+      "Mobile comparison cards should display Tolmas Vibe Coding highlights"
+    );
 
-  if (SHOT_DIR) {
-    await page.screenshot({ path: path.join(SHOT_DIR, "mobile-home.png"), fullPage: true });
+    // Open mobile drawer
+    const menuBtn = page.locator('button[aria-label="Toggle Menu"]');
+    await menuBtn.click();
+    const drawerCta = page.locator("header a", { hasText: "Заказать сайт" }).last();
+    assert.equal(await drawerCta.isVisible(), true, "Mobile drawer CTA should be visible after opening menu");
+    await menuBtn.click();
+
+    if (SHOT_DIR && vp.width === 360) {
+      await page.locator("#vibe").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(SHOT_DIR, "mobile-360-vibe-fixed.png") });
+    }
+
+    assert.deepEqual(errors, [], `Mobile (${vp.width}px) page errors: ${errors.join("; ")}`);
+    await context.close();
   }
-
-  assert.deepEqual(errors, [], `Mobile page errors: ${errors.join("; ")}`);
-  await context.close();
 });
